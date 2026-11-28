@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Rasmi Sekolah</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 3.5rem 1.25rem;
+      text-align: center;
+    }
+
+    header.hero h1 {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      margin-bottom: 0.6rem;
+    }
+
+    header.hero p.sub {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 680px;
+      margin: 0 auto 1rem;
+    }
+
+    header.hero p.welcome {
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.14);
+      display: inline-block;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+    }
+
+    nav.topnav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+      flex-wrap: wrap;
+    }
+
+    nav.topnav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    nav.topnav a:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    section {
+      margin-bottom: 2.75rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--primary-soft);
+      color: #0f172a;
+    }
+
+    .grid-pengumuman {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge-tarikh {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .info-list {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 0.5rem 1rem;
+      padding: 0.9rem 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-row:last-child { border-bottom: none; }
+
+    .info-label {
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .info-value {
+      white-space: pre-line;
+    }
+
+    .album-block {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .album-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .album-header h3 { font-size: 1.1rem; }
+    .album-header span { font-size: 0.85rem; color: var(--muted); }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 165px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      cursor: pointer;
+    }
+
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 88vh;
+      border-radius: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 600px) {
+      .info-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero" id="utama">
+    <h1 id="tajuk-hero">Memuatkan...</h1>
+    <p class="sub" id="subtajuk-hero">Sila tunggu sebentar sementara data diambil.</p>
+    <p class="welcome" id="teks-alu-aluan"></p>
+  </header>
+
+  <nav class="topnav">
+    <a href="#utama">Utama</a>
+    <a href="#pengumuman">Pengumuman</a>
+    <a href="#info-sekolah">Info Sekolah</a>
+    <a href="#galeri">Galeri</a>
+  </nav>
+
+  <main>
+    <section id="pengumuman">
+      <h2 class="section-title">Pengumuman Terkini</h2>
+      <div class="grid-pengumuman" id="senarai-pengumuman">
+        <p class="card">Memuatkan pengumuman...</p>
+      </div>
+    </section>
+
+    <section id="info-sekolah">
+      <h2 class="section-title">Info Sekolah</h2>
+      <div class="info-list" id="senarai-info">
+        <div class="info-row"><span>Memuatkan info sekolah...</span></div>
+      </div>
+    </section>
+
+    <section id="galeri">
+      <h2 class="section-title">Galeri Aktiviti</h2>
+      <div id="senarai-galeri">
+        <p class="card">Memuatkan galeri...</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="tutupLightbox()">
+    <img id="lightbox-img" src="" alt="Paparan penuh gambar aktiviti" />
+  </div>
+
+  <footer>
+    Portal Rasmi Sekolah &bull; Dikemas kini melalui Google Sheets &amp; Google Drive
+  </footer>
+
+  <script>
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbx1F9HOW0EIEPz6yQ2qWNlhLf1Ym4hC3ANJ4j8BMJDfwKk4207iMOqm3UXif8c4Y4d7YQ/exec";
+
+    function formatTarikhMY(isoString) {
+      if (!isoString) return "";
+      const d = new Date(isoString);
+      if (isNaN(d)) return isoString;
+      return new Intl.DateTimeFormat("ms-MY", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        timeZone: "Asia/Kuala_Lumpur"
+      }).format(d);
+    }
+
+    function bersihkanIdGambar(id) {
+      if (!id) return "";
+      return id.toString().trim().replace(/\/+$/, "");
+    }
+
+    function urlGambarDrive(id) {
+      const idBersih = bersihkanIdGambar(id);
+      return `https://lh3.googleusercontent.com/d/${idBersih}=w800`;
+    }
+
+    function bukaLightbox(src) {
+      document.getElementById("lightbox-img").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function tutupLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+    }
+
+    function paparUtama(senaraiUtama = []) {
+      const peta = {};
+      senaraiUtama.forEach(item => {
+        if (item.kunci) peta[item.kunci.trim()] = item.nilai || "";
+      });
+
+      document.getElementById("tajuk-hero").textContent =
+        peta["tajuk_hero"] || "Portal Rasmi Sekolah";
+      document.getElementById("subtajuk-hero").textContent =
+        peta["subtajuk_hero"] || "";
+      const aluAluan = peta["teks_alu-aluan"] || peta["teks_alu_aluan"] || "";
+      const elAlu = document.getElementById("teks-alu-aluan");
+      elAlu.textContent = aluAluan;
+      elAlu.style.display = aluAluan ? "inline-block" : "none";
+    }
+
+    function paparPengumuman(senarai = []) {
+      const bekas = document.getElementById("senarai-pengumuman");
+      const aktif = senarai.filter(
+        item => (item.status || "").toString().toLowerCase().trim() === "aktif"
+      );
+
+      if (!aktif.length) {
+        bekas.innerHTML = `<div class="card"><p>Tiada pengumuman aktif buat masa ini.</p></div>`;
+        return;
+      }
+
+      bekas.innerHTML = aktif.map(item => `
+        <article class="card">
+          <span class="badge-tarikh">${formatTarikhMY(item.tarikh)}</span>
+          <h3>${item.tajuk || ""}</h3>
+          <p>${item.ringkasan || ""}</p>
+        </article>
+      `).join("");
+    }
+
+    function paparInfoSekolah(senarai = []) {
+      const bekas = document.getElementById("senarai-info");
+      if (!senarai.length) {
+        bekas.innerHTML = `<div class="info-row"><span>Maklumat info sekolah belum diisi dalam tab InfoSekolah.</span></div>`;
+        return;
+      }
+
+      const tersusun = [...senarai].sort((a, b) => Number(a.urutan || 999) - Number(b.urutan || 999));
+      bekas.innerHTML = tersusun.map(item => `
+        <div class="info-row">
+          <div class="info-label">${item.bahagian || ""}</div>
+          <div class="info-value">${item.maklumat || ""}</div>
+        </div>
+      `).join("");
+    }
+
+    function paparGaleri(senarai = []) {
+      const bekas = document.getElementById("senarai-galeri");
+      const sah = senarai.filter(item => {
+        const statusAktif = (item.status || "").toString().toLowerCase().trim() === "aktif";
+        const adaGambar = Boolean(bersihkanIdGambar(item.id_gambar));
+        return statusAktif && adaGambar;
+      });
+
+      if (!sah.length) {
+        bekas.innerHTML = `<div class="card"><p>Tiada gambar galeri aktif buat masa ini.</p></div>`;
+        return;
+      }
+
+      const kumpulan = {};
+      sah.forEach(item => {
+        const tajuk = (item.tajuk_aktiviti || "Aktiviti Sekolah").trim();
+        if (!kumpulan[tajuk]) {
+          kumpulan[tajuk] = {
+            tajuk,
+            tarikh: formatTarikhMY(item.tarikh),
+            gambar: []
+          };
+        }
+        kumpulan[tajuk].gambar.push(urlGambarDrive(item.id_gambar));
+      });
+
+      bekas.innerHTML = Object.values(kumpulan).map(album => `
+        <div class="album-block">
+          <div class="album-header">
+            <h3>${album.tajuk}</h3>
+            <span>${album.tarikh} &bull; ${album.gambar.length} gambar</span>
+          </div>
+          <div class="photo-grid">
+            ${album.gambar.map(url => `
+              <img src="${url}" alt="${album.tajuk}" loading="lazy" onclick="bukaLightbox('${url}')" />
+            `).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function muatData() {
+      try {
+        const respon = await fetch(WEB_APP_URL);
+        if (!respon.ok) throw new Error("Gagal menghubungi pelayan data.");
+        const data = await respon.json();
+
+        paparUtama(data.utama || []);
+        paparPengumuman(data.pengumuman || []);
+        paparInfoSekolah(data.infoSekolah || []);
+        paparGaleri(data.galeri || []);
+      } catch (err) {
+        document.getElementById("senarai-pengumuman").innerHTML =
+          `<div class="card"><p>Ralat memuatkan data. Pastikan URL Web App betul dan akses ditetapkan kepada "Anyone".</p></div>`;
+        console.error(err);
+      }
+    }
+
+    muatData();
+  </script>
+</body>
+</html>
